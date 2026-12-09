@@ -1,11 +1,16 @@
-# TaskFlow Server - Auth
+# TaskFlow (MERN + Tailwind v4)
 
-## Setup
-1. `npm install`
-2. Copy `.env.example` to `.env` and fill in MONGO_URI and JWT_SECRET
-3. `npm run dev`
+## Run
+```bash
+# 1. API
+cd server && cp .env.example .env   # set MONGO_URI + JWT_SECRET
+npm install && npm run dev          # http://localhost:5000
 
-## Test in Postman
-- POST /api/auth/register  { "name": "Sonu", "email": "a@b.com", "password": "123456" }
-- POST /api/auth/login     { "email": "a@b.com", "password": "123456" }
-- GET  /api/auth/me        Header: Authorization: Bearer <token>
+# 2. Web (new terminal)
+cd client && npm install && npm run dev   # http://localhost:5173 (proxies /api)
+```
+Requires Node 20+ and a running MongoDB.
+
+## API
+POST /api/auth/register · POST /api/auth/login · GET /api/auth/me
+GET/POST /api/tasks · PUT/DELETE /api/tasks/:id · PUT /api/tasks/reorder `{items:[{id,status,position}]}`
